@@ -4,19 +4,21 @@
 
 # Reclaim
 
-**Забув код iPhone чи пароль Apple ID? Поверни доступ чесним шляхом.**<br>
-Windows-застосунок у стилі Apple: діагностика iPhone через кабель і покрокові<br>
-офіційні шляхи Apple для 12 ситуацій. Без обходів блокувань і прихованих завантажень.
+**Заблокований iPhone → офіційний шлях Apple назад.**<br>
+Діагностика через кабель і покрокові інструкції для 12 ситуацій — від забутого коду до купівлі з рук.<br>
+Один інсталятор: без акаунтів і реклами, українською, російською й англійською.<br>
+Блокування активації не обходить — лише законні способи для власника.
 
-[![Build](https://img.shields.io/github/actions/workflow/status/Dimonchikk/Reclaim/release.yml?label=Build&logo=github)](../../actions/workflows/release.yml)
-[![Release](https://img.shields.io/github/v/release/Dimonchikk/Reclaim?label=Release&color=8b5cf6)](../../releases/latest)
-[![License](https://img.shields.io/badge/License-MIT-2EA44F)](LICENSE)
-![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)
-![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
-![Мови](https://img.shields.io/badge/мови-УКР%20·%20РУС%20·%20ENG-FFD500)
+[![Build](https://img.shields.io/github/actions/workflow/status/Dimonchikk/Reclaim/release.yml?label=Build&logo=github)](https://github.com/Dimonchikk/Reclaim/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/Dimonchikk/Reclaim?label=Release&color=8b5cf6)](https://github.com/Dimonchikk/Reclaim/releases/latest)
+[![License](https://img.shields.io/github/license/Dimonchikk/Reclaim?label=License&color=2ea44f)](LICENSE)
+[![Завантажень](https://img.shields.io/github/downloads/Dimonchikk/Reclaim/total?label=%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B5%D0%BD%D1%8C&color=2ea44f)](https://github.com/Dimonchikk/Reclaim/releases)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078d4)](#встановлення)
+[![Electron](https://img.shields.io/badge/Electron-33-47848F?logo=electron&logoColor=white)](#збірка-встановлювача)
+[![Мови](https://img.shields.io/badge/%D0%9C%D0%BE%D0%B2%D0%B8-%D0%A3%D0%9A%D0%A0%20%C2%B7%20%D0%A0%D0%A3%D0%A1%20%C2%B7%20ENG-ffd500)](#що-вміє)
+[![Розмір](https://img.shields.io/badge/%D0%A0%D0%BE%D0%B7%D0%BC%D1%96%D1%80-~85%20MB-e05d44)](https://github.com/Dimonchikk/Reclaim/releases/latest)
 
-### [⬇️ Завантажити останній реліз](../../releases/latest/download/Reclaim-setup.exe) · [Можливості](#що-вміє) · [Запуск](#запуск-з-вихідного-коду) · [Збірка](#збірка-встановлювача) · [Сайт](https://dimonchikk.github.io/Reclaim/)
+### [⬇️ Завантажити останній реліз](https://github.com/Dimonchikk/Reclaim/releases/latest/download/Reclaim-setup.exe) · [Встановлення](#встановлення) · [Можливості](#що-вміє) · [Збірка](#збірка-встановлювача) · [Сайт](https://dimonchikk.github.io/Reclaim/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dimonchikk/Reclaim/main/screenshots/home-dark.png">
@@ -63,6 +65,12 @@ Windows-застосунок у стилі Apple: діагностика iPhone 
 
 </div>
 </details>
+
+## Встановлення
+1. Завантажте [`Reclaim-setup.exe`](https://github.com/Dimonchikk/Reclaim/releases/latest/download/Reclaim-setup.exe) з останнього релізу й запустіть його.
+2. Якщо Windows покаже «Windows захистив ваш ПК», натисніть **Докладніше → Виконати однаково**: інсталятор не підписаний платним сертифікатом, а збирає його GitHub Actions прямо з цього коду.
+3. Для діагностики iPhone потрібен драйвер Apple: безкоштовний застосунок **Apple Devices** з Microsoft Store або iTunes. Reclaim сам перевірить, чи він є, і підкаже, де взяти.
+4. Нові версії застосунок знайде сам і покаже кнопку «Оновити».
 
 ## Запуск з вихідного коду
 ```
@@ -111,4 +119,4 @@ index.html, script.js, config.js, icon.png, screenshots/   сайт (GitHub Page
 ## Ліцензія
 Код Reclaim поширюється за ліцензією [MIT](LICENSE): його можна вільно використовувати, змінювати й поширювати, зберігши повідомлення про авторство.
 
-Вбудовані утиліти в `bin/` під MIT не підпадають і мають власні ліцензії (LGPL-2.1+/GPL, OpenSSL: Apache-2.0), див. `bin/NOTICE.txt`. Apple, iPhone, iTunes та Apple ID є торговими марками Apple Inc.; проєкт з Apple не пов'язаний.
+Вбудовані утиліти в `bin/` під MIT не підпадають і мають власні ліцензії (LGPL-2.1+/GPL, OpenSSL: Apache-2.0), див. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) і `bin/NOTICE.txt`. Apple, iPhone, iTunes та Apple ID є торговими марками Apple Inc.; проєкт з Apple не пов'язаний.
