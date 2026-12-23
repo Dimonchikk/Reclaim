@@ -429,6 +429,40 @@ ipcMain.handle('uninstall', async (e) => {
 const escHtml = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ---------- PDF-звіт діагностики (для покупця або сервісу) ----------
+// Рядки й поради приходять уже перекладені з інтерфейсу; тут лише верстка й збереження.
+ipcMain.handle('save-diag-pdf', async (_e, data) => {
+  const d = data || {};
+  const rows = Array.isArray(d.rows) ? d.rows.slice(0, 40) : [];
+  const advice = Array.isArray(d.advice) ? d.advice.slice(0, 12) : [];
+  const dot = { ok: '#34C759', bad: '#FF3B30', warn: '#FF9500', info: '#0A84FF' };
+  const html = `<!doctype html><meta charset="utf-8"><body style="font-family:Segoe UI,Arial,sans-serif;padding:36px 40px;color:#1D1D1F">
+    <h1 style="font-weight:600;margin:0 0 4px">${escHtml(d.title || '')}</h1>
+    <p style="color:#6E6E73;margin:0 0 22px">${escHtml(d.made || '')} · ${new Date().toLocaleString(LOCALES[LANG])}</p>
+    <table style="border-collapse:collapse;width:100%;font-size:14px">${rows.map((r) => `<tr>
+      <td style="padding:8px 12px 8px 0;border-bottom:1px solid #E5E5EA;color:#6E6E73;width:34%">${escHtml(String(r[0]))}</td>
+      <td style="padding:8px 0;border-bottom:1px solid #E5E5EA;font-weight:600">${escHtml(String(r[1]))}</td></tr>`).join('')}</table>
+    ${advice.length ? `<h2 style="font-size:17px;margin:26px 0 8px">${escHtml(d.adviceTitle || '')}</h2>
+    ${advice.map((a) => `<p style="margin:0 0 10px;font-size:14px"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${dot[a[0]] || dot.info};margin-right:8px"></span><b>${escHtml(String(a[1]))}</b><br><span style="color:#6E6E73;margin-left:17px">${escHtml(String(a[2]))}</span></p>`).join('')}` : ''}
+    <p style="color:#6E6E73;font-size:12px;margin-top:28px">${escHtml(d.note || '')}</p>`;
+  const tmp = new BrowserWindow({ show: false, webPreferences: { sandbox: true } });
+  try {
+    await tmp.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
+    const pdf = await tmp.webContents.printToPDF({ pageSize: 'A4', printBackground: true });
+    const serial = String(d.serial || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+    const { canceled, filePath } = await dialog.showSaveDialog({
+      title: T('Зберегти PDF-звіт'),
+      defaultPath: (LANG === 'uk' ? 'Reclaim-zvit' : 'Reclaim-report') + (serial ? '-' + serial : '') + '.pdf',
+      filters: [{ name: 'PDF', extensions: ['pdf'] }],
+    });
+    if (canceled || !filePath) return { ok: false };
+    fs.writeFileSync(filePath, pdf);
+    return { ok: true, filePath };
+  } finally {
+    tmp.destroy();
+  }
+});
+
 ipcMain.handle('save-proof-pdf', async (_e, data) => {
   const { items = [], serial = '', imei = '' } = data || {};
   const html = `<!doctype html><meta charset="utf-8"><body style="font-family:Segoe UI,Arial,sans-serif;padding:40px;color:#1D1D1F">

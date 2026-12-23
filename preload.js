@@ -15,5 +15,6 @@ contextBridge.exposeInMainWorld('api', {
   historyList: () => ipcRenderer.invoke('history-list'),
   historyClear: () => ipcRenderer.invoke('history-clear'),
   wallpaper: () => ipcRenderer.invoke('wallpaper'),
+  saveDiagPdf: (data) => ipcRenderer.invoke('save-diag-pdf', data),
   saveProofPdf: (data) => ipcRenderer.invoke('save-proof-pdf', data),
 });

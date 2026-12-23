@@ -142,7 +142,7 @@ p { margin: 0 0 12px; }
 
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 44px; }
 .check:last-child { border-bottom: 0; }
-.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+.check input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .field label { font-size: 13px; color: var(--text2); }
 .field input { height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; }
@@ -216,3 +216,17 @@ ul.plain { margin: 0 0 12px; padding-left: 20px; } ul.plain li { margin-bottom: 
 .meter { height: 8px; border-radius: 4px; background: var(--hover); overflow: hidden; margin-top: 12px; }
 .meter i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 @media (max-width: 1100px) { .dgrid { grid-template-columns: 1fr; } .chips { grid-template-columns: 1fr 1fr; } }
+
+/* Майстер «Що сталося?» */
+.wizard .wiz-head { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+.wizard .wiz-head .ico { flex: none; }
+.wizard h3 { margin: 14px 0 10px; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { border: 1px solid var(--line); background: var(--hover); color: var(--text); font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .15s ease-out, border-color .15s ease-out; }
+.chip-btn:hover { border-color: var(--accent); background: var(--info-bg); }
+.wizard .btn.link { margin-top: 10px; padding-left: 0; }
+/* Чек-лист продажу */
+#sellList .check { align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+#sellList .check:last-child { border-bottom: 0; }
+#sellList .check input { margin-top: 3px; }
+#sellList .check input:checked + span b { color: var(--text2); text-decoration: line-through; }

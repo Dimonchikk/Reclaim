@@ -24,12 +24,14 @@
     building: '<path d="M5 20V5.5A1.5 1.5 0 016.5 4h7A1.5 1.5 0 0115 5.5V20M15 10h3.5a1 1 0 011 1v9M3.5 20h17M8.5 8h3M8.5 12h3M8.5 16h3"/>',
     heart: '<path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0112 7.8a3.9 3.9 0 017 2.3c0 5.1-7 9.4-7 9.4z"/>',
     backup: '<path d="M7 18.5h10a4 4 0 00.6-8 5.5 5.5 0 00-10.7 1.2A3.4 3.4 0 007 18.5z"/><rect x="10" y="12.5" width="4" height="3.5" rx=".8"/><path d="M10.8 12.5v-1a1.2 1.2 0 012.4 0v1"/>',
+    tag: '<path d="M4 12.6V5.5A1.5 1.5 0 015.5 4h7.1a1.5 1.5 0 011.06.44l6 6a1.5 1.5 0 010 2.12l-7.1 7.1a1.5 1.5 0 01-2.12 0l-6-6A1.5 1.5 0 014 12.6z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   };
   const COLORS = {
     home: '#007AFF', key: '#0A84FF', lock: '#5856D6', doc: '#34C759', phone: '#32ADE6',
     reset: '#FF9500', exit: '#8E8E93', time: '#FF2D55', info: '#636366',
     passcode: '#FF9F0A', sim: '#30B0C7', carrier: '#00C7BE', cart: '#34C759', building: '#A2845E',
-    heart: '#FF375F', backup: '#5AC8FA',
+    heart: '#FF375F', backup: '#5AC8FA', tag: '#AF52DE', compass: '#007AFF',
   };
   const svg = (n) => `<svg viewBox="0 0 24 24">${ICONS[n]}</svg>`;
   const ico = (n, lg) => `<span class="ico${lg ? ' lg' : ''}" style="--c:${COLORS[n]}">${svg(n)}</span>`;
@@ -55,6 +57,7 @@
   const URL_LEGACY = 'https://digital-legacy.apple.com';
   const URL_DECEASED = 'https://support.apple.com/102431';
   const URL_COVERAGE = 'https://checkcoverage.apple.com';
+  const URL_ACCOUNT = 'https://account.apple.com';
 
   const MODELS_ENTER = [
     ['iPhone 8 і новіші', 'Швидко натисніть і відпустіть кнопку збільшення гучності, потім зменшення гучності. Після цього утримуйте бічну кнопку, доки не з’явиться екран режиму відновлення (кабель і комп’ютер).'],
@@ -67,6 +70,15 @@
     ['iPhone 6s і старші', 'Відключіть кабель. Утримуйте кнопку «Додому» та бічну кнопку до появи логотипа Apple.'],
   ];
 
+  const SELL_ITEMS = [
+    ['backup', 'Зробіть резервну копію', 'Налаштування → [ім’я] → iCloud → Резервна копія iCloud, або через Apple Devices / iTunes на комп’ютері.'],
+    ['watch', 'Розірвіть пару з Apple Watch', 'Якщо є годинник: застосунок Watch → Усі годинники → ⓘ → Розірвати пару.'],
+    ['signout', 'Вийдіть з Apple ID', 'Налаштування → [ім’я] → Вийти. Потрібен пароль Apple ID. Це вимикає «Знайти iPhone» і знімає блокування активації.'],
+    ['esim', 'Подбайте про номер', 'Вийміть SIM-картку. Якщо у вас eSIM, перенесіть номер на новий телефон або спитайте оператора, як його зберегти.'],
+    ['erase', 'Зітріть iPhone', 'Налаштування → Основні → Перенесення або скидання iPhone → Стерти весь вміст і налаштування.'],
+    ['check', 'Перевірте, що телефон зник з вашого Apple ID', 'На account.apple.com → Пристрої та в «Знайти» на iCloud.com цього iPhone вже не має бути.'],
+    ['report', 'Передайте покупцю звіт і документи', 'PDF-звіт діагностики з Reclaim, чек і коробку, якщо вони є. Так покупець довірятиме вам більше.'],
+  ];
   const PROOF_ITEMS = [
     ['receipt', 'Чек або рахунок про покупку (оригінал, фото чи скан)'],
     ['serial', 'Серійний номер'],
@@ -125,6 +137,10 @@
       does: ['Пояснює офіційний шлях Apple для родини власника, який помер', 'Підказує, які документи підготувати'],
       doesnt: ['Не дає доступу до чужого облікового запису', 'Не прискорює розгляд запиту в Apple'],
     },
+    sell: {
+      does: ['Дає чек-лист, що зробити перед продажем, і запам’ятовує, що вже готово', 'Перевіряє через кабель, чи вимкнено «Знайти iPhone» і чи активовано телефон', 'Складає PDF-звіт для покупця: модель, IMEI, батарея, блокування'],
+      doesnt: ['Не виходить з Apple ID і не стирає iPhone замість вас', 'Нічого не надсилає покупцю: звіт ви передаєте самі'],
+    },
     backup: {
       does: ['Пояснює, як скинути пароль зашифрованих резервних копій на самому iPhone', 'Підказує, що станеться зі старими копіями'],
       doesnt: ['Не підбирає пароль резервної копії', 'Не розшифровує старі копії'],
@@ -178,6 +194,7 @@
       <p class="lead">Оберіть, що сталося. Ми проведемо вас офіційним шляхом Apple, крок за кроком.</p>
       <div id="updBox"></div>
       <div id="homeBanner"></div>
+      <div class="card wizard" id="wizard"></div>
       <div class="grid one">${tile('device', 'Діагностика iPhone', 'Підключіть iPhone кабелем: Reclaim перевірить блокування, SIM, батарею й пам’ять і підкаже, що робити')}</div>
       <div class="home-group">Код і паролі</div>
       <div class="grid">
@@ -196,11 +213,12 @@
       <div class="home-group">Особливі випадки</div>
       <div class="grid">
         ${tile('buy', 'Купую iPhone з рук', 'Що перевірити до оплати')}
+        ${tile('sell', 'Продаю свій iPhone', 'Вийти з Apple ID, стерти й передати чесно')}
         ${tile('legacy', 'iPhone рідної людини, яка померла', 'Офіційний шлях Apple для родини')}
         ${tile('proof', 'Докази власності', 'Чек, серійний номер та IMEI в одному PDF')}
       </div>
       <p class="small" style="margin-top:24px">Reclaim не обходить захист Apple. Він допомагає власнику повернути доступ законно.</p>`,
-      after: () => { renderUpdate(); initHome(); } },
+      after: () => { renderUpdate(); initHome(); renderWizard(); } },
 
     { id: 'passcode', nav: 'Забули код екрана', sub: 'iPhone недоступний', icon: 'passcode', render: () => `
       <h1>Забули код-пароль екрана</h1>
@@ -392,6 +410,18 @@
       </ul></div>
       <div class="card info"><h3>Чесно про межі</h3><p>Обходити віддалене керування на чужому пристрої незаконно. Reclaim лише підказує, до кого звернутися.</p></div>` },
 
+    { id: 'sell', nav: 'Продаю свій iPhone', sub: 'Підготовка до продажу', icon: 'tag', render: () => `
+      <h1>Продаєте свій iPhone?</h1>
+      <p class="lead">Головне — вийти з Apple ID до того, як телефон опиниться в покупця. Інакше він побачить блокування активації, і вам доведеться знімати його дистанційно.</p>
+      ${modes('sell')}
+      <div class="card" id="sellLive"></div>
+      <div class="card"><h3>Чек-лист</h3>
+        <div id="sellList">${SELL_ITEMS.map((x) => `<label class="check"><input type="checkbox" data-sell="${x[0]}"><span><b>${x[1]}</b><br><span class="small">${x[2]}</span></span></label>`).join('')}</div>
+        <div class="row"><button class="btn secondary" id="sellReset">Почати чек-лист заново</button></div></div>
+      <div class="card info"><h3>Вже продали, але забули вийти?</h3>
+        <p>Зайдіть на iCloud.com → «Знайти», оберіть пристрій і натисніть «Видалити з облікового запису». Покупець зможе налаштувати iPhone як свій.</p>
+        <div class="row">${ext(URL_FIND, 'Відкрити «Знайти»', 'btn secondary')}${ext(URL_ACCOUNT, 'Пристрої в Apple ID', 'btn secondary')}</div></div>`, after: initSell },
+
     { id: 'legacy', nav: 'Пристрій рідної людини', sub: 'Власник помер', icon: 'heart', render: () => `
       <h1>iPhone рідної людини, яка померла</h1>
       <p class="lead">Співчуваємо вашій втраті. Apple має офіційні шляхи для родини, і їх можна пройти без поспіху.</p>
@@ -433,7 +463,7 @@
   const GROUPS = [
     ['codes', 'Код і паролі', ['passcode', 'appleid', 'screentime', 'backup']],
     ['locks', 'Блокування', ['activation', 'carrier', 'sim', 'mdm']],
-    ['special', 'Особливі випадки', ['buy', 'legacy', 'proof']],
+    ['special', 'Особливі випадки', ['buy', 'sell', 'legacy', 'proof']],
     ['iphone', 'Мій iPhone', ['device', 'reset', 'exit']],
   ];
   const I18N = window.I18N || { lang: 'uk', locale: 'uk-UA', set() {} };
@@ -719,8 +749,143 @@
           ${used != null ? `<div class="meter"><i style="width:${used}%"></i></div><p class="small" style="margin-top:6px">Зайнято ${used}%</p>` : ''}</div>
         <div class="card wide"><h3>Зв’язок</h3>${kvRows([['SIM-картка', f.sim[1]], ['Номер телефону', d.sim.phone || 'iOS не передає номер через кабель', d.sim.phone ? 1 : 0], ['ICCID', d.sim.iccid, 1], ['Модем', d.sim.baseband]])}</div>
       </div>
-      <div class="row diag-actions"><button class="btn" id="diagCopy">Копіювати звіт</button><button class="btn secondary" id="diagRefresh">Оновити діагностику</button><button class="btn secondary" data-go="proof">Додати номери до доказів власності</button></div>`;
+      <div class="row diag-actions"><button class="btn" id="diagPdf">Зберегти PDF-звіт</button><button class="btn secondary" id="diagCopy">Копіювати звіт</button><button class="btn secondary" id="diagWarranty">Перевірити гарантію</button><button class="btn secondary" id="diagRefresh">Оновити діагностику</button><button class="btn secondary" data-go="proof">Додати номери до доказів власності</button></div>`;
   }
+  // Рядки звіту: [назва, значення] уже поточною мовою (для PDF).
+  function diagRows(d) {
+    const f = diagFacts(d), dv = d.device, b = d.battery, t = I18N.t;
+    return [
+      [t('Модель'), modelName(dv.model)], [t('Номер моделі'), dv.modelNumber], [t('Назва'), dv.name],
+      ['iOS', dv.ios + (dv.build ? ` (${dv.build})` : '')], [t('Серійний номер'), dv.serial],
+      ['IMEI', dv.imei + (dv.imei2 ? `, ${dv.imei2}` : '')],
+      [t('Активація'), t(f.act[1])], [t('Знайти iPhone'), t(f.find[1])], [t('Код-пароль'), t(f.pass[1])], [t('SIM-картка'), t(f.sim[1])],
+      [t('Ємність батареї'), b.health != null ? b.health + '%' : '—'], [t('Цикли заряду'), b.cycles != null ? String(b.cycles) : '—'],
+      [t('Пам’ять'), `${t(gb(d.disk.total))} · ${t('Вільно')} ${t(gb(d.disk.free))}`],
+    ].filter((r) => r[1]);
+  }
+  async function saveDiagPdf(d, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      const r = await window.api.saveDiagPdf({
+        title: I18N.t('Звіт діагностики iPhone'),
+        made: I18N.t('Складено в Reclaim'),
+        rows: diagRows(d),
+        // Порада про забутий код — для власника, у звіт для покупця не потрібна.
+        advice: diagAdvice(d, diagFacts(d)).filter((a) => a[3] !== 'passcode').map((a) => [a[0], I18N.t(a[1]), I18N.t(a[2])]),
+        adviceTitle: I18N.t('Що показала перевірка'),
+        note: I18N.t('Дані прочитано з iPhone через кабель. Прив’язку до оператора кабелем надійно не перевірити: дивіться «Налаштування → Основні → Про пристрій → Блокування оператора».'),
+        serial: d.device.serial,
+      });
+      if (r && r.ok) toast('PDF збережено');
+    } catch (_) { toast('Не вдалося зберегти PDF'); }
+    if (btn) btn.disabled = false;
+  }
+  async function checkWarranty(serial) {
+    if (serial) { try { await navigator.clipboard.writeText(serial); } catch (_) {} }
+    toast(serial ? 'Серійний номер скопійовано: вставте його на сайті Apple' : 'Серійний номер не прочитано');
+    window.api.openExternal(URL_COVERAGE);
+  }
+
+  // ---------- Майстер «Що сталося?» ----------
+  // Дерево запитань: кожна відповідь веде або до наступного запитання, або в розділ.
+  const WIZ = {
+    start: ['Що сталося з iPhone?', [
+      ['Не можу розблокувати екран', 'passcode'],
+      ['Просить Apple ID після скидання', 'q_owner'],
+      ['Забув пароль Apple ID', 'appleid'],
+      ['Проблема з SIM-карткою', 'q_sim'],
+      ['Пише «Віддалене керування»', 'mdm'],
+      ['Забув код Screen Time', 'screentime'],
+      ['Завис на екрані з кабелем', 'exit'],
+      ['Продаю або купую iPhone', 'q_trade'],
+      ['Не знаю — перевірте мій iPhone', 'device'],
+    ]],
+    q_owner: ['Чий це Apple ID?', [
+      ['Мій, але я не пам’ятаю пароль', 'appleid'],
+      ['Попереднього власника, продавець на зв’язку', 'buy'],
+      ['Попереднього власника, зв’язку немає', 'activation'],
+      ['Рідної людини, яка померла', 'legacy'],
+    ]],
+    q_sim: ['Що пише iPhone?', [
+      ['Просить PIN або PUK', 'sim'],
+      ['«SIM не підтримується» чи «Недійсна SIM»', 'carrier'],
+      ['Не знаю, хочу перевірити', 'device'],
+    ]],
+    q_trade: ['Що саме?', [
+      ['Продаю свій iPhone', 'sell'],
+      ['Купую iPhone з рук', 'buy'],
+    ]],
+  };
+  const wiz = { path: ['start'] };
+  function renderWizard() {
+    const box = $('#wizard');
+    if (!box) return;
+    const key = wiz.path[wiz.path.length - 1];
+    const [q, opts] = WIZ[key];
+    const back = wiz.path.length > 1 ? `<button class="btn link" id="wizBack">← Назад</button>` : '';
+    box.innerHTML = `<div class="wiz-head">${ico('compass')}<div><b>Не знаєте, з чого почати?</b><br><span class="small">Дайте відповідь на кілька запитань, і Reclaim відкриє потрібний розділ.</span></div></div>
+      <h3>${q}</h3><div class="chips-row">${opts.map((o) => `<button class="chip-btn" data-wiz="${o[1]}">${o[0]}</button>`).join('')}</div>${back}`;
+  }
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-wiz]');
+    if (w) {
+      const to = w.dataset.wiz;
+      if (WIZ[to]) { wiz.path.push(to); renderWizard(); }
+      else { wiz.path = ['start']; go(to); }
+      return;
+    }
+    if (e.target.closest('#wizBack')) { wiz.path.pop(); renderWizard(); }
+  });
+
+  // ---------- Продаю свій iPhone ----------
+  const sellStore = {
+    get: () => { try { return JSON.parse(localStorage.getItem('sell') || '{}'); } catch (_) { return {}; } },
+    set: (v) => { try { localStorage.setItem('sell', JSON.stringify(v)); } catch (_) {} },
+  };
+  function initSell() {
+    const st = sellStore.get();
+    const boxes = document.querySelectorAll('[data-sell]');
+    boxes.forEach((c) => {
+      c.checked = !!st[c.dataset.sell];
+      c.addEventListener('change', () => { const v = {}; boxes.forEach((b) => (v[b.dataset.sell] = b.checked)); sellStore.set(v); });
+    });
+    $('#sellReset').addEventListener('click', () => { sellStore.set({}); boxes.forEach((b) => (b.checked = false)); });
+    sellCheck();
+  }
+  // Живa перевірка через кабель: «Знайти iPhone» і активація — головне, що заважає покупцю.
+  async function sellCheck() {
+    const box = $('#sellLive');
+    if (!box) return;
+    box.innerHTML = '<h3>Перевірка через кабель</h3><p><span class="spin"></span>Перевіряю підключення…</p>';
+    let s = null;
+    try { s = await window.api.deviceStatus(); } catch (_) {}
+    if (!$('#sellLive')) return;
+    if (!s || s.state !== 'ready') {
+      box.innerHTML = `<h3>Перевірка через кабель</h3><p>Підключіть iPhone кабелем і розблокуйте його: Reclaim перевірить, чи вимкнено «Знайти iPhone» і чи активовано телефон.</p>
+        <div class="row"><button class="btn secondary" id="sellRecheck">Перевірити ще раз</button><button class="btn secondary" data-go="device">Діагностика iPhone</button></div>`;
+      return;
+    }
+    let d = diag.udid === s.info.udid ? diag.data : null;
+    if (!d || !d.ok) { try { d = await window.api.deviceDiag(s.info.udid); } catch (_) {} if (d && d.ok) { diag.udid = s.info.udid; diag.data = d; } }
+    if (!$('#sellLive')) return;
+    if (!d || !d.ok) {
+      box.innerHTML = `<h3>Перевірка через кабель</h3><p>Не вдалося прочитати дані. Розблокуйте iPhone і натисніть «Перевірити ще раз».</p><div class="row"><button class="btn secondary" id="sellRecheck">Перевірити ще раз</button></div>`;
+      return;
+    }
+    const f = diagFacts(d);
+    const line = (cls, title, text) => `<div class="adv ${cls}"><i></i><div><b>${title}</b><span>${text}</span></div></div>`;
+    const find = d.security.findMy === true ? line('bad', '«Знайти iPhone» ще увімкнено', 'Вийдіть з Apple ID перед продажем: Налаштування → [ім’я] → Вийти.')
+      : d.security.findMy === false ? line('ok', '«Знайти iPhone» вимкнено', 'Блокування активації покупцю не завадить.')
+      : line('warn', '«Знайти iPhone» не вдалося перевірити', 'Подивіться самі: Налаштування → [ім’я] → Локатор → Знайти iPhone.');
+    const act = f.act[0] === 'ok' ? line('ok', 'iPhone активовано', 'Телефон працює й готовий до передачі.') : line('warn', 'iPhone не активовано', 'Покупцю знадобиться інтернет, щоб активувати його.');
+    box.innerHTML = `<h3>Перевірка через кабель<span class="small" translate="no" style="font-weight:400"> · ${esc(modelName(d.device.model))}</span></h3><div class="advice">${find}${act}</div>
+      <div class="row"><button class="btn" id="sellPdf">Зберегти PDF-звіт для покупця</button><button class="btn secondary" id="sellRecheck">Перевірити ще раз</button></div>`;
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#sellRecheck')) { diag.udid = null; sellCheck(); }
+    if (e.target.closest('#sellPdf') && diag.data && diag.data.ok) saveDiagPdf(diag.data, e.target.closest('#sellPdf'));
+  });
+
   function diagReport(d) {
     const f = diagFacts(d), dv = d.device, b = d.battery, t = I18N.t;
     return [
@@ -740,6 +905,8 @@
     }
     if (e.target.closest('#devRefresh') && devRefresh) devRefresh(true);
     if (e.target.closest('#diagCopy') && diag.data && diag.data.ok) copy(diagReport(diag.data));
+    if (e.target.closest('#diagPdf') && diag.data && diag.data.ok) saveDiagPdf(diag.data, e.target.closest('#diagPdf'));
+    if (e.target.closest('#diagWarranty') && diag.data && diag.data.ok) checkWarranty(diag.data.device.serial);
   });
 
   function initDevice() {
